@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raúl Rojo Valle — Data Scientist &amp; Analista BI | Currículum Web</title>
+  <meta name="description" content="Currículum interactivo de Raúl Rojo Valle, Data Scientist &amp; Analista BI especializado en IA Aplicada, SQL Server, Power BI, Python, YOLOv8 y automatización con n8n y LLMs." />
+  <link rel="icon" type="image/svg+xml" href="assets/cursor-dot.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-theme="light">
+
+  <!-- ══ REJILLA SUIZA OVERLAY OPCIONAL (Tecla G) ══ -->
+  <div class="grid-ov" id="gridOverlay" aria-hidden="true">
+    <div class="grid-ov-in">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ══ RETÍCULA 3D + TOOLTIP ══ -->
+  <div class="aim3d" id="aim3d" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero3d-tag" id="hero3dTag" aria-hidden="true">
+    <span class="tag-k" id="tagK"></span>
+    <span class="tag-v" id="tagV"></span>
+  </div>
+
+  <!-- ══ BARRA SUPERIOR FIJA ══ -->
+  <header class="topbar" id="topbar" aria-label="Navegación principal">
+    <div class="topbar-in wrap">
+      <div class="topbar-left">
+        <a class="logo" href="#inicio" data-bind="brand">RAÚL <span class="sep">|</span> ROJO</a>
+        <span class="now-pill" id="nowPill" aria-live="polite">
+          <i class="now-dot" aria-hidden="true"></i>
+          <span id="nowPillText">00 · Inicio</span>
+        </span>
+      </div>
+
+      <nav class="topbar-links" id="topbarLinks" aria-label="Secciones del currículum">
+        <a href="#experiencia" data-sec="experiencia"><span class="n">01</span> Experiencia</a>
+        <a href="#proyectos" data-sec="proyectos"><span class="n">02</span> Proyectos</a>
+        <a href="#stack" data-sec="stack"><span class="n">03</span> Stack</a>
+        <a href="#formacion" data-sec="formacion"><span class="n">04</span> Formación</a>
+        <a href="#preguntar" data-sec="preguntar"><span class="n">05</span> Consultar</a>
+        <a href="#contacto" data-sec="contacto"><span class="n">06</span> Contacto</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a class="btn-pdf" id="navPdfLink" href="assets/CV-Raul-Rojo-Valle.pdf" download="CV-Raul-Rojo-Valle.pdf" title="Descargar currículum en PDF">CV PDF ↓</a>
+        <a class="btn-cta-sm" href="#contacto">Contactar →</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menú</button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" hidden aria-label="Menú móvil">
+      <a href="#inicio" data-sec="inicio"><span>00</span> Inicio</a>
+      <a href="#experiencia" data-sec="experiencia"><span>01</span> Experiencia</a>
+      <a href="#proyectos" data-sec="proyectos"><span>02</span> Proyectos</a>
+      <a href="#stack" data-sec="stack"><span>03</span> Stack tecnológico</a>
+      <a href="#formacion" data-sec="formacion"><span>04</span> Formación e idiomas</a>
+      <a href="#preguntar" data-sec="preguntar"><span>05</span> Consultar mi CV</a>
+      <a href="#contacto" data-sec="contacto"><span>06</span> Contacto</a>
+      <a class="mobile-pdf-btn" id="mobilePdfLink" href="assets/CV-Raul-Rojo-Valle.pdf" download="CV-Raul-Rojo-Valle.pdf">Descargar CV (PDF) ↓</a>
+    </nav>
+  </header>
+
+  <!-- ══ ÍNDICE LATERAL DERECHO ══ -->
+  <aside class="sec-rail" id="secRail" aria-label="Progreso de secciones">
+    <a href="#inicio" data-sec="inicio" class="rail-item is-active"><span class="rail-lbl">Inicio</span><span class="rail-dot"></span></a>
+    <a href="#experiencia" data-sec="experiencia" class="rail-item"><span class="rail-lbl">01 Experiencia</span><span class="rail-dot"></span></a>
+    <a href="#proyectos" data-sec="proyectos" class="rail-item"><span class="rail-lbl">02 Proyectos</span><span class="rail-dot"></span></a>
+    <a href="#stack" data-sec="stack" class="rail-item"><span class="rail-lbl">03 Stack</span><span class="rail-dot"></span></a>
+    <a href="#formacion" data-sec="formacion" class="rail-item"><span class="rail-lbl">04 Formación</span><span class="rail-dot"></span></a>
+    <a href="#preguntar" data-sec="preguntar" class="rail-item"><span class="rail-lbl">05 Consultar</span><span class="rail-dot"></span></a>
+    <a href="#contacto" data-sec="contacto" class="rail-item"><span class="rail-lbl">06 Contacto</span><span class="rail-dot"></span></a>
+  </aside>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- 00 · INICIO / HERO                                                 -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <section class="hero light-sec" id="inicio" data-section-name="00 · Inicio" data-theme="light">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-id-row">
+            <div class="hero-avatar">
+              <img id="heroPhoto" src="assets/raul-rojo-cutout.png" alt="Retrato de Raúl Rojo Valle" />
+            </div>
+            <div>
+              <div class="hero-name" id="heroFullName">Raúl Rojo Valle</div>
+              <div class="hero-role" id="heroRoleShort">Data Scientist &amp; Analista BI</div>
+            </div>
+          </div>
+
+          <h1 class="h1 hero-title">
+            Convierto datos operativos en <span class="acc">inteligencia aplicada</span><span class="hero-dot" aria-hidden="true"></span>
+          </h1>
+
+          <p class="hero-summary" id="heroLead"></p>
+
+          <div class="hero-kpis"></div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#contacto">Contactar ahora →</a>
+            <a class="btn-secondary" href="#proyectos">Ver proyectos</a>
+            <a class="btn-ghost" id="heroPdfLink" href="assets/CV-Raul-Rojo-Valle.pdf" download="CV-Raul-Rojo-Valle.pdf">Descargar CV (PDF) ↓</a>
+          </div>
+
+          <div class="hero-meta" id="heroLocation"></div>
+        </div>
+
+        <div class="hero-visual tick paper">
+          <div class="hero-vis-top">
+            <span class="mono-tag acc">IN · ERP / SGA / PLANTA</span>
+            <span class="mono-tag muted">OUT · BI / ML / AGENTES IA</span>
+          </div>
+          <div class="hero-3d-box">
+            <canvas id="hero3dCanvas"></canvas>
+          </div>
+          <div class="hero-vis-bot">
+            <span class="mono-tag muted">Pasa el cursor sobre los bloques 3D</span>
+            <span class="mono-tag">PYTHON · SQL · YOLOV8 · N8N</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- ESPINA VERTICAL TRANSVERSAL ÚNICA (Secciones 01 → 05)              -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <div class="spine-scope" id="spineScope">
+
+      <!-- ÚNICA línea vertical naranja continua a través de todas las secciones -->
+      <div class="global-spine" id="globalSpine" aria-hidden="true">
+        <div class="global-spine-fill" id="globalSpineFill"></div>
+        <div class="global-spine-head" id="globalSpineHead"></div>
+      </div>
+
+      <!-- ── 01 · EXPERIENCIA PROFESIONAL (con fechas a la izquierda) ──── -->
+      <section class="sec light-sec" id="experiencia" data-section-name="01 · Experiencia" data-theme="light">
+        <div class="wrap">
+          <div class="spine-head-row" data-spine-head="experiencia">
+            <div class="sp-left">
+              <span class="sec-idx num">01 / 06</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-sec-dot"></span>
+            </div>
+            <div class="sp-content sp-sec-title">
+              <span class="sec-tag">EXPERIENCIA PROFESIONAL</span>
+              <h2 class="h2">Trayectoria en datos, SQL e IA.</h2>
+              <p class="sec-sub">+5 años trabajando sobre bases de datos industriales, informes operativos y automatización para PYMEs y grandes carteras de clientes.</p>
+            </div>
+          </div>
+
+          <div class="spine-stack" id="expList"></div>
+        </div>
+      </section>
+
+      <!-- ── MEMBRANA ORGÁNICA LUZ → OSCURO (cruzada limpiamente por la espina) ── -->
+      <div class="membrane-wrap" id="membraneWrap" aria-hidden="true">
+        <svg class="membrane" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path id="membranePath" d="M0,120 L0,64 Q720,0 1440,64 L1440,120 Z" fill="#272625"></path>
+        </svg>
+      </div>
+
+      <!-- ── 02 · PROYECTOS DESTACADOS ────────────────────────────────── -->
+      <section class="sec dark-sec" id="proyectos" data-section-name="02 · Proyectos" data-theme="dark">
+        <div class="wrap">
+          <div class="spine-head-row" data-spine-head="proyectos">
+            <div class="sp-left">
+              <span class="sec-idx num">02 / 06</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-sec-dot"></span>
+            </div>
+            <div class="sp-content sp-sec-title">
+              <span class="sec-tag">PROYECTOS DESTACADOS</span>
+              <h2 class="h2">Proyectos reales y medibles.</h2>
+              <p class="sec-sub">Al avanzar con el scroll o pasar el cursor, cada proyecto ilumina su caja y actualiza la figura 3D.</p>
+            </div>
+          </div>
+
+          <div class="proj-grid">
+            <div class="spine-stack" id="projList"></div>
+
+            <div class="proj-3d-col">
+              <div class="proj-3d-box tick">
+                <div class="proj-3d-head">
+                  <span class="arch-dot"></span>
+                  <span class="mono-tag" id="archModeTag">01 · CONTROL DE CALIDAD (YOLOV8)</span>
+                </div>
+                <canvas id="arch3dCanvas"></canvas>
+                <div class="proj-3d-foot" id="archModeMetric">97.2% Prec. · 95.9% F1 · 92.1% mAP@50</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 03 · STACK TECNOLÓGICO ───────────────────────────────────── -->
+      <section class="sec dark-sec sec-border" id="stack" data-section-name="03 · Stack" data-theme="dark">
+        <div class="wrap">
+          <div class="spine-head-row" data-spine-head="stack">
+            <div class="sp-left">
+              <span class="sec-idx num">03 / 06</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-sec-dot"></span>
+            </div>
+            <div class="sp-content sp-sec-title">
+              <span class="sec-tag">STACK TECNOLÓGICO</span>
+              <h2 class="h2">Herramientas que uso a diario.</h2>
+              <p class="sec-sub">Organizadas en los tres pilares de mi perfil: Ciencia de Datos e IA, SQL y Business Intelligence, y Automatización e Infraestructura.</p>
+            </div>
+          </div>
+
+          <div class="spine-stack" id="stackGrid"></div>
+        </div>
+      </section>
+
+      <!-- ── 04 · FORMACIÓN, IDIOMAS Y DATOS CLAVE (con fechas a la izquierda) ── -->
+      <section class="sec dark-sec sec-border" id="formacion" data-section-name="04 · Formación" data-theme="dark">
+        <div class="wrap">
+          <div class="spine-head-row" data-spine-head="formacion">
+            <div class="sp-left">
+              <span class="sec-idx num">04 / 06</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-sec-dot"></span>
+            </div>
+            <div class="sp-content sp-sec-title">
+              <span class="sec-tag">FORMACIÓN Y PERFIL</span>
+              <h2 class="h2">Formación, idiomas e incorporación.</h2>
+              <p class="sec-sub">Base en sistemas informáticos combinada con especialización en Ciencia de Datos e Inteligencia Artificial.</p>
+            </div>
+          </div>
+
+          <div class="spine-stack" id="eduStack"></div>
+        </div>
+      </section>
+
+      <!-- ── 05 · CONSULTAR MI CV ─────────────────────────────────────── -->
+      <section class="sec light-sec" id="preguntar" data-section-name="05 · Consultar" data-theme="light">
+        <div class="wrap">
+          <div class="spine-head-row" data-spine-head="preguntar">
+            <div class="sp-left">
+              <span class="sec-idx num">05 / 06</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-sec-dot"></span>
+            </div>
+            <div class="sp-content sp-sec-title">
+              <span class="sec-tag">CONSULTA RÁPIDA DEL CV</span>
+              <h2 class="h2">Pregunta cualquier detalle.</h2>
+              <p class="sec-sub">Elige un tema o escribe una palabra clave (YOLOv8, SQL, Power BI, n8n, euskera, remoto, LGD).</p>
+            </div>
+          </div>
+
+          <div class="spine-row" data-spine-item>
+            <div class="sp-left">
+              <span class="sp-big-lbl">CV</span>
+              <span class="sp-sub-lbl">Búsqueda en vivo</span>
+            </div>
+            <div class="sp-rail" aria-hidden="true">
+              <span class="sp-node"></span>
+            </div>
+            <div class="sp-content">
+              <div class="qa-box sp-box paper tick">
+                <div class="qa-topics" id="qaTopics"></div>
+                <div class="qa-body" id="qaBody"></div>
+                <form class="qa-form" id="qaForm" autocomplete="off">
+                  <input type="text" id="qaInput" placeholder="Escribe una consulta: ej. «euskera», «YOLOv8», «SQL Server», «disponibilidad»…" aria-label="Consultar currículum" />
+                  <button type="submit">Consultar →</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#spineScope -->
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- 06 · CONTACTO FINAL (Clímax expansivo #FF3D00)                     -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <section class="fin2" id="contacto" data-section-name="06 · Contacto" data-theme="accent">
+      <div class="fin-disc" id="finDisc" aria-hidden="true"></div>
+
+      <div class="fin-in wrap">
+        <span class="fin-idx num">06 / 06 · CONTACTO DIRECTO</span>
+        <h2 class="fin-h">Hablemos de tus datos.</h2>
+        <p class="fin-sub" id="contactSub">Disponibilidad inmediata · Llodio, País Vasco (Presencial / Remoto España)</p>
+
+        <div class="fin-cards">
+          <a class="fin-card tick tick-w" id="contactEmailCard" href="mailto:raulrojovalle@gmail.com">
+            <span class="fc-k">CORREO ELECTRÓNICO</span>
+            <strong class="fc-v" id="contactEmailText">raulrojovalle@gmail.com</strong>
+          </a>
+          <a class="fin-card tick tick-w" id="contactPhoneCard" href="tel:+34625707022">
+            <span class="fc-k">TELÉFONO</span>
+            <strong class="fc-v num" id="contactPhoneText">+34 625 707 022</strong>
+          </a>
+        </div>
+
+        <div class="fin-actions">
+          <button type="button" class="fin-chip" id="copyEmailBtn">Copiar email</button>
+          <a class="fin-chip" id="linkLinkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="fin-chip" id="linkGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="fin-chip fin-chip-solid" id="finPdfLink" href="assets/CV-Raul-Rojo-Valle.pdf" download="CV-Raul-Rojo-Valle.pdf">Descargar CV (PDF) ↓</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer dark-sec">
+    <div class="wrap footer-in">
+      <a class="logo" href="#inicio" data-bind="brand">RAÚL <span class="sep">|</span> ROJO</a>
+      <div class="footer-links">
+        <a href="#experiencia">01 Experiencia</a>
+        <a href="#proyectos">02 Proyectos</a>
+        <a href="#stack">03 Stack</a>
+        <a href="#formacion">04 Formación</a>
+      </div>
+      <div class="footer-right">
+        <a id="footerLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="footerGithub" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a class="footer-btn" id="footerPdfLink" href="assets/CV-Raul-Rojo-Valle.pdf" download="CV-Raul-Rojo-Valle.pdf">CV PDF ↓</a>
+      </div>
+    </div>
+  </footer>
+
+  <section class="print-cv" id="printCv" aria-hidden="true"></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
